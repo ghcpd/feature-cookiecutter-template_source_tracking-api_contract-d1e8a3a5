@@ -1,0 +1,50 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: cookiecutter/cookiecutter
+- Local repo: /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_claude-opus-4.6_n1xnv3ba/repo  (read & edit files here)
+- Docker container: bugbash-e403d43f  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Error output format changed after upgrade — breaks my CI parsing
+
+Hi, I recently upgraded cookiecutter to the latest version and one of my CI pipelines started failing. I have a step that catches template errors and parses the error output to extract the context information for our internal logging. After the upgrade, the error output seems to include extra information that wasn't there before.
+
+Basically, when a template has an undefined variable and cookiecutter errors out, the context dump that gets printed as part of the error message looks different than it used to. There seems to be some new field showing up in the output that my regex-based parser doesn't expect. My pipeline was working perfectly fine before the upgrade.
+
+I'm running this in a Docker-based CI environment on Ubuntu 22.04, Python 3.11. The templates themselves haven't changed at all — they're the same ones we've been using for months. The only thing that changed is the cookiecutter version.
+
+I'm not 100% sure but maybe it's related to some new serialization format for the error context? Or maybe a dependency like Jinja2 or Rich changed how they format things? I also noticed the replay files written to disk seem to have some new keys in them too, but I'm not sure if that's related.
+
+This is kind of a pain because we have several pipelines that rely on the error output format being stable. I know parsing stderr is fragile but we've been doing it for a while and it was working. Would it be possible to keep the error context format backward-compatible, or at least document when fields are added?
+
+Thanks for the great tool otherwise!
+
+## Setup (if needed)
+```bash
+docker exec bugbash-e403d43f bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_claude-opus-4.6_n1xnv3ba/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-e403d43f bash -c "cd /repo && python3 -m pytest tests/test_cli.py::test_echo_undefined_variable_error -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_claude-opus-4.6_n1xnv3ba/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_claude-opus-4.6_n1xnv3ba/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-e403d43f bash -c "cd /repo && python3 -m pytest tests/test_cli.py::test_echo_undefined_variable_error -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_claude-opus-4.6_n1xnv3ba/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.

@@ -187,9 +187,6 @@ def cookiecutter(
     # include checkout details in the context dict
     context['cookiecutter']['_checkout'] = checkout
 
-    # include template source type in the context dict
-    context['cookiecutter']['_source_type'] = source_type
-
     dump(config_dict['replay_dir'], template_name, context)
 
     # Create project from local context and project template.
