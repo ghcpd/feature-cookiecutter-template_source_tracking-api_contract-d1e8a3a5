@@ -1,0 +1,1678 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `57d354d9-641b-48aa-8b4a-394509d96f2f`  
+> - **Started:** 4/20/2026, 7:02:11 AM  
+> - **Duration:** 2m 44s  
+> - **Exported:** 4/20/2026, 7:04:55 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_9c404d93.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task details and wiring up the fix now.
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_9c404d93.txt.**
+
+/tmp/prompt_9c404d93.txt
+
+<details>
+<summary>51 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: cookiecutter/cookiecutter
+7. - Local repo: /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo  (read & edit files here)
+8. - Docker container: bugbash-12f11e57  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Error output format changed after upgrade — breaks my CI parsing
+12. 
+13. Hi, I recently upgraded cookiecutter to the latest version and one of my CI pipelines started failing. I have a step that catches template errors and parses the error output to extract the context information for our internal logging. After the upgrade, the error output seems to include extra information that wasn't there before.
+14. 
+15. Basically, when a template has an undefined variable and cookiecutter errors out, the context dump that gets printed as part of the error message looks different than it used to. There seems to be some new field showing up in the output that my regex-based parser doesn't expect. My pipeline was working perfectly fine before the upgrade.
+16. 
+17. I'm running this in a Docker-based CI environment on Ubuntu 22.04, Python 3.11. The templates themselves haven't changed at all — they're the same ones we've been using for months. The only thing that changed is the cookiecutter version.
+18. 
+19. I'm not 100% sure but maybe it's related to some new serialization format for the error context? Or maybe a dependency like Jinja2 or Rich changed how they format things? I also noticed the replay files written to disk seem to have some new keys in them too, but I'm not sure if that's related.
+20. 
+21. This is kind of a pain because we have several pipelines that rely on the error output format being stable. I know parsing stderr is fragile but we've been doing it for a while and it was working. Would it be possible to keep the error context format backward-compatible, or at least document when fields are added?
+22. 
+23. Thanks for the great tool otherwise!
+24. 
+25. ## Setup (if needed)
+26. ```bash
+27. docker exec bugbash-12f11e57 bash -c "cd /repo && pip install -e ."
+28. ```
+29. 
+30. ## Testing
+31. Files are bind-mounted — edits in /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo are immediately visible
+32. in the container. No sync step is needed.
+33. ```bash
+34. docker exec bugbash-12f11e57 bash -c "cd /repo && python3 -m pytest tests/test_cli.py::test_echo_undefined_variable_error -xvs"
+35. ```
+36. 
+37. ## Workflow
+38. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo.
+39.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+40. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+41. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo.
+42. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+43.    docker exec bugbash-12f11e57 bash -c "cd /repo && python3 -m pytest tests/test_cli.py::test_echo_undefined_variable_error -xvs"
+44. 5. **Iterate** until all tests pass.
+45. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo && git diff` to output the final patch.
+46. 
+47. IMPORTANT:
+48. - Only modify files necessary to fix the bug.
+49. - Do NOT refactor or change unrelated code.
+50. - Ensure ALL existing tests still pass.
+51.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/case_metadata.json.**
+
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/case_metadata.json
+
+```
+File too large to read at once (38.2 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "UndefinedVariable|undefined variable|StrictUndefined|context.*dump|replay",
+  "path": "/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter",
+  "output_mode": "content",
+  "n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>55 lines</summary>
+
+```
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/replay.py:cookiecutter.replay.
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/replay.py:def get_file_name(replay_dir: Path | str, template_name: str) -> str:
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/replay.py:    return os.path.join(replay_dir, file_name)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/replay.py:def dump(replay_dir: Path | str, template_name: str, context: dict[str, Any]) -> None:
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/replay.py:    make_sure_path_exists(replay_dir)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/replay.py:    replay_file = get_file_name(replay_dir, template_name)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/replay.py:    with open(replay_file, 'w', encoding="utf-8") as outfile:
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/replay.py:def load(replay_dir: Path | str, template_name: str) -> dict[str, Any]:
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/replay.py:    replay_file = get_file_name(replay_dir, template_name)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/replay.py:    with open(replay_file, encoding="utf-8") as infile:
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:from cookiecutter.replay import dump, load
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    replay: bool | str | None = None,
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    :param replay: Do not prompt for input, instead read from saved json. If
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:        ``True`` read from the ``replay_dir``.
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    if replay and ((no_input is not False) or (extra_context is not None)):
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:            "You can not use both replay and no_input or extra_context "
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    if replay:
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:            if isinstance(replay, bool):
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:                context_from_replayfile = load(config_dict['replay_dir'], template_name)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:                path, template_name = os.path.split(os.path.splitext(replay)[0])
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:                context_from_replayfile = load(path, template_name)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    if replay:
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:        logger.debug('replayfile context: %s', context_from_replayfile)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:            if k not in context_from_replayfile['cookiecutter']
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:        context = context_from_replayfile
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:                replay=replay,
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    dump(config_dict['replay_dir'], template_name, context)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/prompt.py:from cookiecutter.exceptions import UndefinedVariableInTemplate
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/prompt.py:            raise UndefinedVariableInTemplate(msg, err, context) from err
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/prompt.py:            raise UndefinedVariableInTemplate(msg, err, context) from err
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/cli.py:    UndefinedVariableInTemplate,
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/cli.py:    'Cannot be combined with the --replay flag.',
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/cli.py:    '--replay',
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/cli.py:    '--replay-file',
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/cli.py:    help='Use this file for replay instead of the default.',
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/cli.py:    replay: bool | str,
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/cli.py:    replay_file: str | None,
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/cli.py:    if replay_file:
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/cli.py:        replay = replay_file
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/cli.py:            replay=replay,
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/cli.py:    except UndefinedVariableInTemplate as undefined_err:
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/cli.py:        context_str = json.dumps(undefined_err.context, indent=4, sort_keys=True)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/environment.py:from jinja2 import Environment, StrictUndefined
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/environment.py:    Jinja2 environment will raise error on undefined variable in template-
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/environment.py:        super().__init__(undefined=StrictUndefined, **kwargs)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/generate.py:    UndefinedVariableInTemplate,
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/generate.py:        raise UndefinedVariableInTemplate(msg, err, context) from err
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/generate.py:                    raise UndefinedVariableInTemplate(msg, err, context) from err
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/generate.py:                    raise UndefinedVariableInTemplate(msg, err, context) from err
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/config.py:    'replay_dir': os.path.expanduser('~/.cookiecutter_replay/'),
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/config.py:    raw_replay_dir = config_dict['replay_dir']
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/config.py:    config_dict['replay_dir'] = _expand_path(raw_replay_dir)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/exceptions.py:    `replay==True` at the same time.
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/exceptions.py:class UndefinedVariableInTemplate(CookiecutterException):
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/exceptions.py:        """Text representation of UndefinedVariableInTemplate."""
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo**
+
+"cookiecutter/**/*.py" in /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo
+
+<details>
+<summary>18 matches</summary>
+
+```
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/log.py
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/exceptions.py
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/repository.py
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/prompt.py
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/generate.py
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/vcs.py
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/config.py
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/zipfile.py
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/__main__.py
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/__init__.py
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/cli.py
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/replay.py
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/find.py
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/utils.py
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/hooks.py
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/environment.py
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/extensions.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 25s</sub>
+
+### ✅ `bash`
+
+**Run failing CLI test in container**
+
+$ docker exec bugbash-12f11e57 bash -lc 'cd /repo && python3 -m pytest tests/test_cli.py::test_echo_undefined_variable_error -xvs'
+
+<details>
+<summary>74 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+collecting ... collected 1 item
+
+tests/test_cli.py::test_echo_undefined_variable_error FAILED
+
+=================================== FAILURES ===================================
+______________________ test_echo_undefined_variable_error ______________________
+
+output_dir = '/tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output'
+cli_runner = <function cli_runner.<locals>.cli_main at 0x7648cfac2e60>
+
+    def test_echo_undefined_variable_error(output_dir, cli_runner) -> None:
+        """Cli invocation return error if variable undefined in template."""
+        template_path = 'tests/undefined-variable/file-name/'
+    
+        result = cli_runner(
+            '--no-input',
+            '--default-config',
+            '--output-dir',
+            output_dir,
+            template_path,
+        )
+    
+        assert result.exit_code == 1
+    
+        error = "Unable to create file '{{cookiecutter.foobar}}'"
+        assert error in result.output
+    
+        message = (
+            "Error message: 'collections.OrderedDict object' has no attribute 'foobar'"
+        )
+        assert message in result.output
+    
+        context = {
+            '_cookiecutter': {
+                'github_username': 'hackebrot',
+                'project_slug': 'testproject',
+            },
+            'cookiecutter': {
+                'github_username': 'hackebrot',
+                'project_slug': 'testproject',
+                '_template': template_path,
+                '_repo_dir': template_path,
+                '_output_dir': output_dir,
+                '_checkout': None,
+            },
+        }
+        context_str = json.dumps(context, indent=4, sort_keys=True)
+>       assert context_str in result.output
+E       assert '{\n    "_cookiecutter": {\n        "github_username": "hackebrot",\n        "project_slug": "testproject"\n    },\n    "cookiecutter": {\n        "_checkout": null,\n        "_output_dir": "/tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output",\n        "_repo_dir": "tests/undefined-variable/file-name/",\n        "_template": "tests/undefined-variable/file-name/",\n        "github_username": "hackebrot",\n        "project_slug": "testproject"\n    }\n}' in 'Unable to create file \'{{cookiecutter.foobar}}\'\nError message: \'collections.OrderedDict object\' has no attribute \'foobar\'\nContext: {\n    "_cookiecutter": {\n        "github_username": "hackebrot",\n        "project_slug": "testproject"\n    },\n    "cookiecutter": {\n        "_checkout": null,\n        "_output_dir": "/tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output",\n        "_repo_dir": "tests/undefined-variable/file-name/",\n        "_source_type": "local",\n        "_template": "tests/undefined-variable/file-name/",\n        "github_username": "hackebrot",\n        "project_slug": "testproject"\n    }\n}\n'
+E        +  where 'Unable to create file \'{{cookiecutter.foobar}}\'\nError message: \'collections.OrderedDict object\' has no attribute \'foobar\'\nContext: {\n    "_cookiecutter": {\n        "github_username": "hackebrot",\n        "project_slug": "testproject"\n    },\n    "cookiecutter": {\n        "_checkout": null,\n        "_output_dir": "/tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output",\n        "_repo_dir": "tests/undefined-variable/file-name/",\n        "_source_type": "local",\n        "_template": "tests/undefined-variable/file-name/",\n        "github_username": "hackebrot",\n        "project_slug": "testproject"\n    }\n}\n' = <Result SystemExit(1)>.output
+
+tests/test_cli.py:450: AssertionError
+------------------------------ Captured log call -------------------------------
+DEBUG    cookiecutter.config:config.py:117 Force ignoring user config with default_config switch.
+DEBUG    cookiecutter.main:main.py:86 Template source type: local
+DEBUG    cookiecutter.hooks:hooks.py:63 hooks_dir is /repo/tests/undefined-variable/file-name/hooks
+DEBUG    cookiecutter.hooks:hooks.py:66 No hooks/dir in template_dir
+DEBUG    cookiecutter.main:main.py:105 Resolved local template to repo_dir=tests/undefined-variable/file-name/ (template_name=file-name)
+DEBUG    cookiecutter.main:main.py:118 context_file is tests/undefined-variable/file-name/cookiecutter.json
+DEBUG    cookiecutter.generate:generate.py:171 Context generated is OrderedDict([('cookiecutter', OrderedDict([('project_slug', 'testproject'), ('github_username', 'hackebrot')]))])
+DEBUG    cookiecutter.main:main.py:176 context is OrderedDict([('cookiecutter', OrderedDict([('project_slug', 'testproject'), ('github_username', 'hackebrot')])), ('_cookiecutter', {'project_slug': 'testproject', 'github_username': 'hackebrot'})])
+DEBUG    cookiecutter.utils:utils.py:48 Making sure path exists (creates tree if not exist): /tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/home/.cookiecutter_replay
+DEBUG    cookiecutter.find:find.py:24 Searching tests/undefined-variable/file-name/ for the project template.
+DEBUG    cookiecutter.find:find.py:37 The project template appears to be tests/undefined-variable/file-name/{{cookiecutter.project_slug}}
+DEBUG    cookiecutter.generate:generate.py:354 Generating project from tests/undefined-variable/file-name/{{cookiecutter.project_slug}}...
+DEBUG    cookiecutter.generate:generate.py:280 Rendered dir /tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output/testproject must exist in output_dir /tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output
+DEBUG    cookiecutter.utils:utils.py:48 Making sure path exists (creates tree if not exist): /tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output/testproject
+DEBUG    cookiecutter.generate:generate.py:374 Project directory is /tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output/testproject
+DEBUG    cookiecutter.hooks:hooks.py:63 hooks_dir is /repo/tests/undefined-variable/file-name/hooks
+DEBUG    cookiecutter.hooks:hooks.py:66 No hooks/dir in template_dir
+DEBUG    cookiecutter.hooks:hooks.py:140 No pre_gen_project hook found
+DEBUG    cookiecutter.generate:generate.py:202 Processing file {{cookiecutter.foobar}}
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::test_echo_undefined_variable_error - assert '{\n    "_cookiecutter": {\n        "github_username": "hackebrot",\n        "project_slug": "testproject"\n    },\n    "cookiecutter": {\n        "_checkout": null,\n        "_output_dir": "/tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output",\n        "_repo_dir": "tests/undefined-variable/file-name/",\n        "_template": "tests/undefined-variable/file-name/",\n        "github_username": "hackebrot",\n        "project_slug": "testproject"\n    }\n}' in 'Unable to create file \'{{cookiecutter.foobar}}\'\nError message: \'collections.OrderedDict object\' has no attribute \'foobar\'\nContext: {\n    "_cookiecutter": {\n        "github_username": "hackebrot",\n        "project_slug": "testproject"\n    },\n    "cookiecutter": {\n        "_checkout": null,\n        "_output_dir": "/tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output",\n        "_repo_dir": "tests/undefined-variable/file-name/",\n        "_source_type": "local",\n        "_template": "tests/undefined-variable/file-name/",\n        "github_username": "hackebrot",\n        "project_slug": "testproject"\n    }\n}\n'
+ +  where 'Unable to create file \'{{cookiecutter.foobar}}\'\nError message: \'collections.OrderedDict object\' has no attribute \'foobar\'\nContext: {\n    "_cookiecutter": {\n        "github_username": "hackebrot",\n        "project_slug": "testproject"\n    },\n    "cookiecutter": {\n        "_checkout": null,\n        "_output_dir": "/tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output",\n        "_repo_dir": "tests/undefined-variable/file-name/",\n        "_source_type": "local",\n        "_template": "tests/undefined-variable/file-name/",\n        "github_username": "hackebrot",\n        "project_slug": "testproject"\n    }\n}\n' = <Result SystemExit(1)>.output
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.45s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### 💬 Copilot
+
+I’ve pinned it down to a new internal `_source_type` field leaking into the public error context; I’m tightening that up now.
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py.**
+
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py (lines 1-260)
+
+<details>
+<summary>229 lines</summary>
+
+```
+1. """
+2. Main entry point for the `cookiecutter` command.
+3. 
+4. The code in this module is also a good example of how to use Cookiecutter as a
+5. library rather than a script.
+6. """
+7. 
+8. from __future__ import annotations
+9. 
+10. import logging
+11. import os
+12. import sys
+13. from copy import copy
+14. from pathlib import Path
+15. from typing import Any
+16. 
+17. from cookiecutter.config import get_user_config
+18. from cookiecutter.exceptions import InvalidModeException
+19. from cookiecutter.generate import generate_context, generate_files
+20. from cookiecutter.hooks import run_pre_prompt_hook
+21. from cookiecutter.prompt import choose_nested_template, prompt_for_config
+22. from cookiecutter.replay import dump, load
+23. from cookiecutter.repository import classify_template_source, determine_repo_dir
+24. from cookiecutter.utils import rmtree
+25. 
+26. logger = logging.getLogger(__name__)
+27. 
+28. 
+29. def cookiecutter(
+30.     template: str,
+31.     checkout: str | None = None,
+32.     no_input: bool = False,
+33.     extra_context: dict[str, Any] | None = None,
+34.     replay: bool | str | None = None,
+35.     overwrite_if_exists: bool = False,
+36.     output_dir: str = '.',
+37.     config_file: str | None = None,
+38.     default_config: bool = False,
+39.     password: str | None = None,
+40.     directory: str | None = None,
+41.     skip_if_file_exists: bool = False,
+42.     accept_hooks: bool = True,
+43.     keep_project_on_failure: bool = False,
+44. ) -> str:
+45.     """
+46.     Run Cookiecutter just as if using it from the command line.
+47. 
+48.     :param template: A directory containing a project template directory,
+49.         or a URL to a git repository.
+50.     :param checkout: The branch, tag or commit ID to checkout after clone.
+51.     :param no_input: Do not prompt for user input.
+52.         Use default values for template parameters taken from `cookiecutter.json`, user
+53.         config and `extra_dict`. Force a refresh of cached resources.
+54.     :param extra_context: A dictionary of context that overrides default
+55.         and user configuration.
+56.     :param replay: Do not prompt for input, instead read from saved json. If
+57.         ``True`` read from the ``replay_dir``.
+58.         if it exists
+59.     :param overwrite_if_exists: Overwrite the contents of the output directory
+60.         if it exists.
+61.     :param output_dir: Where to output the generated project dir into.
+62.     :param config_file: User configuration file path.
+63.     :param default_config: Use default values rather than a config file.
+64.     :param password: The password to use when extracting the repository.
+65.     :param directory: Relative path to a cookiecutter template in a repository.
+66.     :param skip_if_file_exists: Skip the files in the corresponding directories
+67.         if they already exist.
+68.     :param accept_hooks: Accept pre and post hooks if set to `True`.
+69.     :param keep_project_on_failure: If `True` keep generated project directory even when
+70.         generation fails
+71.     """
+72.     if replay and ((no_input is not False) or (extra_context is not None)):
+73.         err_msg = (
+74.             "You can not use both replay and no_input or extra_context "
+75.             "at the same time."
+76.         )
+77.         raise InvalidModeException(err_msg)
+78. 
+79.     config_dict = get_user_config(
+80.         config_file=config_file,
+81.         default_config=default_config,
+82.     )
+83. 
+84.     # Classify the template source for tracking and conditional behavior
+85.     source_type = classify_template_source(template)
+86.     logger.debug('Template source type: %s', source_type)
+87. 
+88.     base_repo_dir, cleanup_base_repo_dir = determine_repo_dir(
+89.         template=template,
+90.         abbreviations=config_dict['abbreviations'],
+91.         clone_to_dir=config_dict['cookiecutters_dir'],
+92.         checkout=checkout,
+93.         no_input=no_input,
+94.         password=password,
+95.         directory=directory,
+96.     )
+97.     repo_dir, cleanup = base_repo_dir, cleanup_base_repo_dir
+98.     # Run pre_prompt hook
+99.     repo_dir = str(run_pre_prompt_hook(base_repo_dir)) if accept_hooks else repo_dir
+100.     # Always remove temporary dir if it was created
+101.     cleanup = repo_dir != base_repo_dir
+102. 
+103.     import_patch = _patch_import_path_for_repo(repo_dir)
+104.     template_name = os.path.basename(os.path.abspath(repo_dir))
+105.     logger.debug(
+106.         'Resolved %s template to repo_dir=%s (template_name=%s)',
+107.         source_type, repo_dir, template_name,
+108.     )
+109.     if replay:
+110.         with import_patch:
+111.             if isinstance(replay, bool):
+112.                 context_from_replayfile = load(config_dict['replay_dir'], template_name)
+113.             else:
+114.                 path, template_name = os.path.split(os.path.splitext(replay)[0])
+115.                 context_from_replayfile = load(path, template_name)
+116. 
+117.     context_file = os.path.join(repo_dir, 'cookiecutter.json')
+118.     logger.debug('context_file is %s', context_file)
+119. 
+120.     if replay:
+121.         context = generate_context(
+122.             context_file=context_file,
+123.             default_context=config_dict['default_context'],
+124.             extra_context=None,
+125.         )
+126.         logger.debug('replayfile context: %s', context_from_replayfile)
+127.         items_for_prompting = {
+128.             k: v
+129.             for k, v in context['cookiecutter'].items()
+130.             if k not in context_from_replayfile['cookiecutter']
+131.         }
+132.         context_for_prompting = {}
+133.         context_for_prompting['cookiecutter'] = items_for_prompting
+134.         context = context_from_replayfile
+135.         logger.debug('prompting context: %s', context_for_prompting)
+136.     else:
+137.         context = generate_context(
+138.             context_file=context_file,
+139.             default_context=config_dict['default_context'],
+140.             extra_context=extra_context,
+141.         )
+142.         context_for_prompting = context
+143.     # preserve the original cookiecutter options
+144.     # print(context['cookiecutter'])
+145.     context['_cookiecutter'] = {
+146.         k: v for k, v in context['cookiecutter'].items() if not k.startswith("_")
+147.     }
+148. 
+149.     # prompt the user to manually configure at the command line.
+150.     # except when 'no-input' flag is set
+151. 
+152.     with import_patch:
+153.         if {"template", "templates"} & set(context["cookiecutter"].keys()):
+154.             nested_template = choose_nested_template(context, repo_dir, no_input)
+155.             return cookiecutter(
+156.                 template=nested_template,
+157.                 checkout=checkout,
+158.                 no_input=no_input,
+159.                 extra_context=extra_context,
+160.                 replay=replay,
+161.                 overwrite_if_exists=overwrite_if_exists,
+162.                 output_dir=output_dir,
+163.                 config_file=config_file,
+164.                 default_config=default_config,
+165.                 password=password,
+166.                 directory=directory,
+167.                 skip_if_file_exists=skip_if_file_exists,
+168.                 accept_hooks=accept_hooks,
+169.                 keep_project_on_failure=keep_project_on_failure,
+170.             )
+171.         if context_for_prompting['cookiecutter']:
+172.             context['cookiecutter'].update(
+173.                 prompt_for_config(context_for_prompting, no_input)
+174.             )
+175. 
+176.     logger.debug('context is %s', context)
+177. 
+178.     # include template dir or url in the context dict
+179.     context['cookiecutter']['_template'] = template
+180. 
+181.     # include output+dir in the context dict
+182.     context['cookiecutter']['_output_dir'] = os.path.abspath(output_dir)
+183. 
+184.     # include repo dir or url in the context dict
+185.     context['cookiecutter']['_repo_dir'] = f"{repo_dir}"
+186. 
+187.     # include checkout details in the context dict
+188.     context['cookiecutter']['_checkout'] = checkout
+189. 
+190.     # include template source type in the context dict
+191.     context['cookiecutter']['_source_type'] = source_type
+192. 
+193.     dump(config_dict['replay_dir'], template_name, context)
+194. 
+195.     # Create project from local context and project template.
+196.     with import_patch:
+197.         result = generate_files(
+198.             repo_dir=repo_dir,
+199.             context=context,
+200.             overwrite_if_exists=overwrite_if_exists,
+201.             skip_if_file_exists=skip_if_file_exists,
+202.             output_dir=output_dir,
+203.             accept_hooks=accept_hooks,
+204.             keep_project_on_failure=keep_project_on_failure,
+205.         )
+206. 
+207.     # Cleanup (if required)
+208.     logger.debug(
+209.         'Cleanup: source_type=%s, cleanup=%s, cleanup_base=%s',
+210.         source_type, cleanup, cleanup_base_repo_dir,
+211.     )
+212.     if cleanup:
+213.         rmtree(repo_dir)
+214.     if cleanup_base_repo_dir:
+215.         rmtree(base_repo_dir)
+216.     return result
+217. 
+218. 
+219. class _patch_import_path_for_repo:  # noqa: N801
+220.     def __init__(self, repo_dir: Path | str) -> None:
+221.         self._repo_dir = f"{repo_dir}" if isinstance(repo_dir, Path) else repo_dir
+222. 
+223.     def __enter__(self) -> None:
+224.         self._path = copy(sys.path)
+225.         sys.path.append(self._repo_dir)
+226. 
+227.     def __exit__(self, _type, _value, _traceback):  # type: ignore[no-untyped-def]
+228.         sys.path = self._path
+229.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/cli.py.**
+
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/cli.py (lines 1-240)
+
+<details>
+<summary>240 lines</summary>
+
+```
+1. """Main `cookiecutter` CLI."""
+2. 
+3. from __future__ import annotations
+4. 
+5. import json
+6. import os
+7. import sys
+8. from collections import OrderedDict
+9. from typing import TYPE_CHECKING, Any
+10. 
+11. if TYPE_CHECKING:
+12.     from collections.abc import Iterable
+13.     from typing import Literal
+14. 
+15.     from click import Context, Parameter
+16. 
+17. 
+18. import click
+19. 
+20. from cookiecutter import __version__
+21. from cookiecutter.config import get_user_config
+22. from cookiecutter.exceptions import (
+23.     ContextDecodingException,
+24.     EmptyDirNameException,
+25.     FailedHookException,
+26.     InvalidModeException,
+27.     InvalidZipRepository,
+28.     OutputDirExistsException,
+29.     RepositoryCloneFailed,
+30.     RepositoryNotFound,
+31.     UndefinedVariableInTemplate,
+32.     UnknownExtension,
+33. )
+34. from cookiecutter.log import configure_logger
+35. from cookiecutter.main import cookiecutter
+36. 
+37. 
+38. def version_msg() -> str:
+39.     """Return the Cookiecutter version, location and Python powering it."""
+40.     python_version = sys.version
+41.     location = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+42.     return f"Cookiecutter {__version__} from {location} (Python {python_version})"
+43. 
+44. 
+45. def validate_extra_context(
+46.     _ctx: Context, _param: Parameter, value: Iterable[str]
+47. ) -> OrderedDict[str, str] | None:
+48.     """Validate extra context."""
+49.     for string in value:
+50.         if '=' not in string:
+51.             msg = (
+52.                 f"EXTRA_CONTEXT should contain items of the form key=value; "
+53.                 f"'{string}' doesn't match that form"
+54.             )
+55.             raise click.BadParameter(msg)
+56. 
+57.     # Convert tuple -- e.g.: ('program_name=foobar', 'startsecs=66')
+58.     # to dict -- e.g.: {'program_name': 'foobar', 'startsecs': '66'}
+59.     return OrderedDict(s.split('=', 1) for s in value) or None
+60. 
+61. 
+62. def list_installed_templates(
+63.     default_config: bool | dict[str, Any], passed_config_file: str | None
+64. ) -> None:
+65.     """List installed (locally cloned) templates. Use cookiecutter --list-installed."""
+66.     config = get_user_config(passed_config_file, default_config)
+67.     cookiecutter_folder: str = config['cookiecutters_dir']
+68.     if not os.path.exists(cookiecutter_folder):
+69.         click.echo(
+70.             f"Error: Cannot list installed templates. "
+71.             f"Folder does not exist: {cookiecutter_folder}"
+72.         )
+73.         sys.exit(-1)
+74. 
+75.     template_names = [
+76.         folder
+77.         for folder in os.listdir(cookiecutter_folder)
+78.         if os.path.exists(
+79.             os.path.join(cookiecutter_folder, folder, 'cookiecutter.json')
+80.         )
+81.     ]
+82.     click.echo(f'{len(template_names)} installed templates: ')
+83.     for name in template_names:
+84.         click.echo(f' * {name}')
+85. 
+86. 
+87. @click.command(context_settings={"help_option_names": ['-h', '--help']})
+88. @click.version_option(__version__, '-V', '--version', message=version_msg())
+89. @click.argument('template', required=False)
+90. @click.argument('extra_context', nargs=-1, callback=validate_extra_context)
+91. @click.option(
+92.     '--no-input',
+93.     is_flag=True,
+94.     help='Do not prompt for parameters and only use cookiecutter.json file content. '
+95.     'Defaults to deleting any cached resources and redownloading them. '
+96.     'Cannot be combined with the --replay flag.',
+97. )
+98. @click.option(
+99.     '-c',
+100.     '--checkout',
+101.     help='branch, tag or commit to checkout after git clone',
+102. )
+103. @click.option(
+104.     '--directory',
+105.     help='Directory within repo that holds cookiecutter.json file '
+106.     'for advanced repositories with multi templates in it',
+107. )
+108. @click.option(
+109.     '-v', '--verbose', is_flag=True, help='Print debug information', default=False
+110. )
+111. @click.option(
+112.     '--replay',
+113.     is_flag=True,
+114.     help='Do not prompt for parameters and only use information entered previously. '
+115.     'Cannot be combined with the --no-input flag or with extra configuration passed.',
+116. )
+117. @click.option(
+118.     '--replay-file',
+119.     type=click.Path(),
+120.     default=None,
+121.     help='Use this file for replay instead of the default.',
+122. )
+123. @click.option(
+124.     '-f',
+125.     '--overwrite-if-exists',
+126.     is_flag=True,
+127.     help='Overwrite the contents of the output directory if it already exists',
+128. )
+129. @click.option(
+130.     '-s',
+131.     '--skip-if-file-exists',
+132.     is_flag=True,
+133.     help='Skip the files in the corresponding directories if they already exist',
+134.     default=False,
+135. )
+136. @click.option(
+137.     '-o',
+138.     '--output-dir',
+139.     default='.',
+140.     type=click.Path(),
+141.     help='Where to output the generated project dir into',
+142. )
+143. @click.option(
+144.     '--config-file', type=click.Path(), default=None, help='User configuration file'
+145. )
+146. @click.option(
+147.     '--default-config',
+148.     is_flag=True,
+149.     help='Do not load a config file. Use the defaults instead',
+150. )
+151. @click.option(
+152.     '--debug-file',
+153.     type=click.Path(),
+154.     default=None,
+155.     help='File to be used as a stream for DEBUG logging',
+156. )
+157. @click.option(
+158.     '--accept-hooks',
+159.     type=click.Choice(['yes', 'ask', 'no']),
+160.     default='yes',
+161.     help='Accept pre/post hooks',
+162. )
+163. @click.option(
+164.     '-l', '--list-installed', is_flag=True, help='List currently installed templates.'
+165. )
+166. @click.option(
+167.     '--keep-project-on-failure',
+168.     is_flag=True,
+169.     help='Do not delete project folder on failure',
+170. )
+171. def main(
+172.     template: str,
+173.     extra_context: dict[str, Any],
+174.     no_input: bool,
+175.     checkout: str,
+176.     verbose: bool,
+177.     replay: bool | str,
+178.     overwrite_if_exists: bool,
+179.     output_dir: str,
+180.     config_file: str | None,
+181.     default_config: bool,
+182.     debug_file: str | None,
+183.     directory: str,
+184.     skip_if_file_exists: bool,
+185.     accept_hooks: Literal['yes', 'ask', 'no'],
+186.     replay_file: str | None,
+187.     list_installed: bool,
+188.     keep_project_on_failure: bool,
+189. ) -> None:
+190.     """Create a project from a Cookiecutter project template (TEMPLATE).
+191. 
+192.     Cookiecutter is free and open source software, developed and managed by
+193.     volunteers. If you would like to help out or fund the project, please get
+194.     in touch at https://github.com/cookiecutter/cookiecutter.
+195.     """
+196.     # Commands that should work without arguments
+197.     if list_installed:
+198.         list_installed_templates(default_config, config_file)
+199.         sys.exit(0)
+200. 
+201.     # Raising usage, after all commands that should work without args.
+202.     if not template or template.lower() == 'help':
+203.         click.echo(click.get_current_context().get_help())
+204.         sys.exit(0)
+205. 
+206.     configure_logger(stream_level='DEBUG' if verbose else 'INFO', debug_file=debug_file)
+207. 
+208.     # If needed, prompt the user to ask whether or not they want to execute
+209.     # the pre/post hooks.
+210.     if accept_hooks == "ask":
+211.         _accept_hooks = click.confirm("Do you want to execute hooks?")
+212.     else:
+213.         _accept_hooks = accept_hooks == "yes"
+214. 
+215.     if replay_file:
+216.         replay = replay_file
+217. 
+218.     try:
+219.         cookiecutter(
+220.             template,
+221.             checkout,
+222.             no_input,
+223.             extra_context=extra_context,
+224.             replay=replay,
+225.             overwrite_if_exists=overwrite_if_exists,
+226.             output_dir=output_dir,
+227.             config_file=config_file,
+228.             default_config=default_config,
+229.             password=os.environ.get('COOKIECUTTER_REPO_PASSWORD'),
+230.             directory=directory,
+231.             skip_if_file_exists=skip_if_file_exists,
+232.             accept_hooks=_accept_hooks,
+233.             keep_project_on_failure=keep_project_on_failure,
+234.         )
+235.     except (
+236.         ContextDecodingException,
+237.         OutputDirExistsException,
+238.         EmptyDirNameException,
+239.         InvalidModeException,
+240.         FailedHookException,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/replay.py.**
+
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/replay.py (lines 1-220)
+
+<details>
+<summary>52 lines</summary>
+
+```
+1. """
+2. cookiecutter.replay.
+3. 
+4. -------------------
+5. """
+6. 
+7. from __future__ import annotations
+8. 
+9. import json
+10. import os
+11. from typing import TYPE_CHECKING, Any
+12. 
+13. from cookiecutter.utils import make_sure_path_exists
+14. 
+15. if TYPE_CHECKING:
+16.     from pathlib import Path
+17. 
+18. 
+19. def get_file_name(replay_dir: Path | str, template_name: str) -> str:
+20.     """Get the name of file."""
+21.     suffix = '.json' if not template_name.endswith('.json') else ''
+22.     file_name = f'{template_name}{suffix}'
+23.     return os.path.join(replay_dir, file_name)
+24. 
+25. 
+26. def dump(replay_dir: Path | str, template_name: str, context: dict[str, Any]) -> None:
+27.     """Write json data to file."""
+28.     make_sure_path_exists(replay_dir)
+29. 
+30.     if 'cookiecutter' not in context:
+31.         msg = 'Context is required to contain a cookiecutter key'
+32.         raise ValueError(msg)
+33. 
+34.     replay_file = get_file_name(replay_dir, template_name)
+35. 
+36.     with open(replay_file, 'w', encoding="utf-8") as outfile:
+37.         json.dump(context, outfile, indent=2)
+38. 
+39. 
+40. def load(replay_dir: Path | str, template_name: str) -> dict[str, Any]:
+41.     """Read json data from file."""
+42.     replay_file = get_file_name(replay_dir, template_name)
+43. 
+44.     with open(replay_file, encoding="utf-8") as infile:
+45.         context: dict[str, Any] = json.load(infile)
+46. 
+47.     if 'cookiecutter' not in context:
+48.         msg = 'Context is required to contain a cookiecutter key'
+49.         raise ValueError(msg)
+50. 
+51.     return context
+52.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/exceptions.py.**
+
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/exceptions.py (lines 1-220)
+
+<details>
+<summary>181 lines</summary>
+
+```
+1. """All exceptions used in the Cookiecutter code base are defined here."""
+2. 
+3. from __future__ import annotations
+4. 
+5. from typing import TYPE_CHECKING, Any
+6. 
+7. if TYPE_CHECKING:
+8.     from jinja2 import TemplateError
+9. 
+10. 
+11. class CookiecutterException(Exception):
+12.     """
+13.     Base exception class.
+14. 
+15.     All Cookiecutter-specific exceptions should subclass this class.
+16.     """
+17. 
+18. 
+19. class NonTemplatedInputDirException(CookiecutterException):
+20.     """
+21.     Exception for when a project's input dir is not templated.
+22. 
+23.     The name of the input directory should always contain a string that is
+24.     rendered to something else, so that input_dir != output_dir.
+25.     """
+26. 
+27. 
+28. class UnknownTemplateDirException(CookiecutterException):
+29.     """
+30.     Exception for ambiguous project template directory.
+31. 
+32.     Raised when Cookiecutter cannot determine which directory is the project
+33.     template, e.g. more than one dir appears to be a template dir.
+34.     """
+35. 
+36.     # unused locally
+37. 
+38. 
+39. class MissingProjectDir(CookiecutterException):
+40.     """
+41.     Exception for missing generated project directory.
+42. 
+43.     Raised during cleanup when remove_repo() can't find a generated project
+44.     directory inside of a repo.
+45.     """
+46. 
+47.     # unused locally
+48. 
+49. 
+50. class ConfigDoesNotExistException(CookiecutterException):
+51.     """
+52.     Exception for missing config file.
+53. 
+54.     Raised when get_config() is passed a path to a config file, but no file
+55.     is found at that path.
+56.     """
+57. 
+58. 
+59. class InvalidConfiguration(CookiecutterException):
+60.     """
+61.     Exception for invalid configuration file.
+62. 
+63.     Raised if the global configuration file is not valid YAML or is
+64.     badly constructed.
+65.     """
+66. 
+67. 
+68. class UnknownRepoType(CookiecutterException):
+69.     """
+70.     Exception for unknown repo types.
+71. 
+72.     Raised if a repo's type cannot be determined.
+73.     """
+74. 
+75. 
+76. class VCSNotInstalled(CookiecutterException):
+77.     """
+78.     Exception when version control is unavailable.
+79. 
+80.     Raised if the version control system (git or hg) is not installed.
+81.     """
+82. 
+83. 
+84. class ContextDecodingException(CookiecutterException):
+85.     """
+86.     Exception for failed JSON decoding.
+87. 
+88.     Raised when a project's JSON context file can not be decoded.
+89.     """
+90. 
+91. 
+92. class OutputDirExistsException(CookiecutterException):
+93.     """
+94.     Exception for existing output directory.
+95. 
+96.     Raised when the output directory of the project exists already.
+97.     """
+98. 
+99. 
+100. class EmptyDirNameException(CookiecutterException):
+101.     """
+102.     Exception for a empty directory name.
+103. 
+104.     Raised when the directory name provided is empty.
+105.     """
+106. 
+107. 
+108. class InvalidModeException(CookiecutterException):
+109.     """
+110.     Exception for incompatible modes.
+111. 
+112.     Raised when cookiecutter is called with both `no_input==True` and
+113.     `replay==True` at the same time.
+114.     """
+115. 
+116. 
+117. class FailedHookException(CookiecutterException):
+118.     """
+119.     Exception for hook failures.
+120. 
+121.     Raised when a hook script fails.
+122.     """
+123. 
+124. 
+125. class UndefinedVariableInTemplate(CookiecutterException):
+126.     """
+127.     Exception for out-of-scope variables.
+128. 
+129.     Raised when a template uses a variable which is not defined in the
+130.     context.
+131.     """
+132. 
+133.     def __init__(
+134.         self, message: str, error: TemplateError, context: dict[str, Any]
+135.     ) -> None:
+136.         """Exception for out-of-scope variables."""
+137.         self.message = message
+138.         self.error = error
+139.         self.context = context
+140. 
+141.     def __str__(self) -> str:
+142.         """Text representation of UndefinedVariableInTemplate."""
+143.         return (
+144.             f"{self.message}. "
+145.             f"Error message: {self.error.message}. "
+146.             f"Context: {self.context}"
+147.         )
+148. 
+149. 
+150. class UnknownExtension(CookiecutterException):
+151.     """
+152.     Exception for un-importable extension.
+153. 
+154.     Raised when an environment is unable to import a required extension.
+155.     """
+156. 
+157. 
+158. class RepositoryNotFound(CookiecutterException):
+159.     """
+160.     Exception for missing repo.
+161. 
+162.     Raised when the specified cookiecutter repository doesn't exist.
+163.     """
+164. 
+165. 
+166. class RepositoryCloneFailed(CookiecutterException):
+167.     """
+168.     Exception for un-cloneable repo.
+169. 
+170.     Raised when a cookiecutter template can't be cloned.
+171.     """
+172. 
+173. 
+174. class InvalidZipRepository(CookiecutterException):
+175.     """
+176.     Exception for bad zip repo.
+177. 
+178.     Raised when the specified cookiecutter repository isn't a valid
+179.     Zip archive.
+180.     """
+181.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "_source_type|source_type",
+  "path": "/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo",
+  "output_mode": "content",
+  "n": true,
+  "glob": "**/*.py",
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>9 lines</summary>
+
+```
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/repository.py:    source_type = classify_template_source(template)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/repository.py:    if source_type == 'zip':
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/repository.py:    elif source_type == 'url':
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    source_type = classify_template_source(template)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    logger.debug('Template source type: %s', source_type)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:        source_type, repo_dir, template_name,
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    context['cookiecutter']['_source_type'] = source_type
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:        'Cleanup: source_type=%s, cleanup=%s, cleanup_base=%s',
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:        source_type, cleanup, cleanup_base_repo_dir,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "classify_template_source|determine_repo_dir",
+  "path": "/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter",
+  "output_mode": "content",
+  "n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>6 lines</summary>
+
+```
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:from cookiecutter.repository import classify_template_source, determine_repo_dir
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    source_type = classify_template_source(template)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    base_repo_dir, cleanup_base_repo_dir = determine_repo_dir(
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/repository.py:def classify_template_source(template: str) -> str:
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/repository.py:def determine_repo_dir(
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/repository.py:    source_type = classify_template_source(template)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 23s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "startswith\\(\"_\"\\)|_cookiecutter|_template|_repo_dir|_output_dir|_checkout",
+  "path": "/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter",
+  "output_mode": "content",
+  "n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>50 lines</summary>
+
+```
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/utils.py:def create_tmp_repo_dir(repo_dir: Path | str) -> Path:
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:from cookiecutter.prompt import choose_nested_template, prompt_for_config
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:from cookiecutter.repository import classify_template_source, determine_repo_dir
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    source_type = classify_template_source(template)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    base_repo_dir, cleanup_base_repo_dir = determine_repo_dir(
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    repo_dir, cleanup = base_repo_dir, cleanup_base_repo_dir
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    repo_dir = str(run_pre_prompt_hook(base_repo_dir)) if accept_hooks else repo_dir
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    cleanup = repo_dir != base_repo_dir
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    context['_cookiecutter'] = {
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:        k: v for k, v in context['cookiecutter'].items() if not k.startswith("_")
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:            nested_template = choose_nested_template(context, repo_dir, no_input)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:                template=nested_template,
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    context['cookiecutter']['_template'] = template
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    context['cookiecutter']['_output_dir'] = os.path.abspath(output_dir)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    context['cookiecutter']['_repo_dir'] = f"{repo_dir}"
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    context['cookiecutter']['_checkout'] = checkout
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:        source_type, cleanup, cleanup_base_repo_dir,
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:    if cleanup_base_repo_dir:
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:        rmtree(base_repo_dir)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:        self._repo_dir = f"{repo_dir}" if isinstance(repo_dir, Path) else repo_dir
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py:        sys.path.append(self._repo_dir)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/hooks.py:    create_tmp_repo_dir,
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/hooks.py:def run_hook_from_repo_dir(
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/hooks.py:    repo_dir = create_tmp_repo_dir(repo_dir)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/prompt.py:def prompt_choice_for_template(
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/prompt.py:    visible_prompts = [k for k, _ in all_prompts if not k.startswith("_")]
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/prompt.py:def choose_nested_template(
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/prompt.py:        val = prompt_choice_for_template(key, config, no_input)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/generate.py:from cookiecutter.find import find_template
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/generate.py:from cookiecutter.hooks import run_hook_from_repo_dir
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/generate.py:    # Force fwd slashes on Windows for get_template
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/generate.py:        tmpl = env.get_template(infile_fwd_slashes)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/generate.py:def _run_hook_from_repo_dir(
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/generate.py:        "The '_run_hook_from_repo_dir' function is deprecated, "
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/generate.py:        "use 'cookiecutter.hooks.run_hook_from_repo_dir' instead",
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/generate.py:    run_hook_from_repo_dir(
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/generate.py:    template_dir = find_template(repo_dir, env)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/generate.py:        run_hook_from_repo_dir(
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/generate.py:        run_hook_from_repo_dir(
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/find.py:def find_template(repo_dir: Path | str, env: Environment) -> Path:
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/find.py:            project_template = Path(repo_dir, str_path)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/find.py:    logger.debug('The project template appears to be %s', project_template)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/find.py:    return project_template
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/repository.py:def repository_has_cookiecutter_json(repo_directory: str) -> bool:
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/repository.py:def classify_template_source(template: str) -> str:
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/repository.py:def determine_repo_dir(
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/repository.py:    source_type = classify_template_source(template)
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/repository.py:        if repository_has_cookiecutter_json(repo_candidate):
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/cli.py:def list_installed_templates(
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/cli.py:        list_installed_templates(default_config, config_file)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 24s</sub>
+
+### ✅ `bash`
+
+**Check worktree status**
+
+$ cd /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo && git --no-pager status --short
+
+```
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 37s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py\n@@\n-    # include template source type in the context dict\n-    context['cookiecutter']['_source_type'] = source_type\n-\n     dump(config_dict['replay_dir'], template_name, context)\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/main.py
+```
+
+
+---
+
+<sub>⏱️ 1m 45s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/replay.py\n@@\n from typing import TYPE_CHECKING, Any\n@@\n if TYPE_CHECKING:\n     from pathlib import Path\n+\n+\n+_TRANSIENT_REPLAY_KEYS = frozenset({'_source_type'})\n+\n+\n+def _normalize_context(context: dict[str, Any]) -> dict[str, Any]:\n+    \"\"\"Keep replay data backward-compatible by stripping transient metadata.\"\"\"\n+    if 'cookiecutter' not in context:\n+        msg = 'Context is required to contain a cookiecutter key'\n+        raise ValueError(msg)\n+\n+    cookiecutter_context = context['cookiecutter']\n+    normalized_context = context.copy()\n+    normalized_context['cookiecutter'] = {\n+        key: value\n+        for key, value in cookiecutter_context.items()\n+        if key not in _TRANSIENT_REPLAY_KEYS\n+    }\n+    return normalized_context\n@@\n def dump(replay_dir: Path | str, template_name: str, context: dict[str, Any]) -> None:\n     \"\"\"Write json data to file.\"\"\"\n     make_sure_path_exists(replay_dir)\n-\n-    if 'cookiecutter' not in context:\n-        msg = 'Context is required to contain a cookiecutter key'\n-        raise ValueError(msg)\n+    normalized_context = _normalize_context(context)\n \n     replay_file = get_file_name(replay_dir, template_name)\n \n     with open(replay_file, 'w', encoding=\"utf-8\") as outfile:\n-        json.dump(context, outfile, indent=2)\n+        json.dump(normalized_context, outfile, indent=2)\n@@\n def load(replay_dir: Path | str, template_name: str) -> dict[str, Any]:\n     \"\"\"Read json data from file.\"\"\"\n     replay_file = get_file_name(replay_dir, template_name)\n \n     with open(replay_file, encoding=\"utf-8\") as infile:\n         context: dict[str, Any] = json.load(infile)\n-\n-    if 'cookiecutter' not in context:\n-        msg = 'Context is required to contain a cookiecutter key'\n-        raise ValueError(msg)\n-\n-    return context\n+    return _normalize_context(context)\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/replay.py
+```
+
+
+---
+
+<sub>⏱️ 1m 50s</sub>
+
+### 💬 Copilot
+
+The fix is in; I’m running the containerized checks against the exact failure path now.
+
+---
+
+<sub>⏱️ 1m 50s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/replay.py.**
+
+/tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo/cookiecutter/replay.py (lines 1-140)
+
+<details>
+<summary>63 lines</summary>
+
+```
+1. """
+2. cookiecutter.replay.
+3. 
+4. -------------------
+5. """
+6. 
+7. from __future__ import annotations
+8. 
+9. import json
+10. import os
+11. from typing import TYPE_CHECKING, Any
+12. 
+13. from cookiecutter.utils import make_sure_path_exists
+14. 
+15. if TYPE_CHECKING:
+16.     from pathlib import Path
+17. 
+18. 
+19. _TRANSIENT_REPLAY_KEYS = frozenset({'_source_type'})
+20. 
+21. 
+22. def _normalize_context(context: dict[str, Any]) -> dict[str, Any]:
+23.     """Keep replay data backward-compatible by stripping transient metadata."""
+24.     if 'cookiecutter' not in context:
+25.         msg = 'Context is required to contain a cookiecutter key'
+26.         raise ValueError(msg)
+27. 
+28.     cookiecutter_context = context['cookiecutter']
+29.     normalized_context = context.copy()
+30.     normalized_context['cookiecutter'] = {
+31.         key: value
+32.         for key, value in cookiecutter_context.items()
+33.         if key not in _TRANSIENT_REPLAY_KEYS
+34.     }
+35.     return normalized_context
+36. 
+37. 
+38. def get_file_name(replay_dir: Path | str, template_name: str) -> str:
+39.     """Get the name of file."""
+40.     suffix = '.json' if not template_name.endswith('.json') else ''
+41.     file_name = f'{template_name}{suffix}'
+42.     return os.path.join(replay_dir, file_name)
+43. 
+44. 
+45. def dump(replay_dir: Path | str, template_name: str, context: dict[str, Any]) -> None:
+46.     """Write json data to file."""
+47.     make_sure_path_exists(replay_dir)
+48.     normalized_context = _normalize_context(context)
+49. 
+50.     replay_file = get_file_name(replay_dir, template_name)
+51. 
+52.     with open(replay_file, 'w', encoding="utf-8") as outfile:
+53.         json.dump(normalized_context, outfile, indent=2)
+54. 
+55. 
+56. def load(replay_dir: Path | str, template_name: str) -> dict[str, Any]:
+57.     """Read json data from file."""
+58.     replay_file = get_file_name(replay_dir, template_name)
+59. 
+60.     with open(replay_file, encoding="utf-8") as infile:
+61.         context: dict[str, Any] = json.load(infile)
+62.     return _normalize_context(context)
+63.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 52s</sub>
+
+### ✅ `bash`
+
+**Re-run targeted CLI test**
+
+$ docker exec bugbash-12f11e57 bash -lc 'cd /repo && python3 -m pytest tests/test_cli.py::test_echo_undefined_variable_error -xvs'
+
+<details>
+<summary>33 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+collecting ... collected 1 item
+
+tests/test_cli.py::test_echo_undefined_variable_error PASSED
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.10.20-final-0 _______________
+
+Name                          Stmts   Miss  Cover   Missing
+-----------------------------------------------------------
+cookiecutter/__init__.py          2      0   100%
+cookiecutter/cli.py              77     21    73%   50-55, 66-84, 198-199, 203-204, 211, 216, 246-247, 258
+cookiecutter/config.py           61     41    33%   38-39, 48-58, 63-86, 113, 121-140
+cookiecutter/environment.py      23      4    83%   41-43, 56
+cookiecutter/exceptions.py       26      1    96%   143
+cookiecutter/extensions.py       70     30    57%   32, 45-49, 77, 105, 128-139, 142-144, 148-175
+cookiecutter/find.py             16      1    94%   35
+cookiecutter/generate.py        202    117    42%   51-52, 56, 66-123, 145-154, 164-167, 169, 208-260, 272-273, 287-293, 316-322, 362-364, 396-404, 407-417, 423-433, 438-446, 457-466
+cookiecutter/hooks.py            91     53    42%   42-48, 69-77, 86-105, 117-127, 142-144, 166-177, 192-201
+cookiecutter/log.py              22      5    77%   40-44
+cookiecutter/main.py             77     22    71%   73-77, 110-115, 121-135, 154-155, 205-213
+cookiecutter/prompt.py          191    121    37%   31-42, 53-58, 75-80, 88, 100-135, 146-158, 171, 181-189, 221, 223, 230, 232, 241-247, 257-259, 275-281, 305-306, 308-309, 318-321, 324-329, 335, 338-340, 346, 351-361, 376-403, 418-438
+cookiecutter/replay.py           29      6    79%   25-26, 58-62
+cookiecutter/repository.py       49     13    73%   45, 51, 80, 82, 121-129, 131-138, 144, 152-156
+cookiecutter/utils.py            53     19    64%   31-32, 51-53, 76-77, 83-89, 94-99
+cookiecutter/vcs.py              63     48    24%   41-51, 60, 80-139
+cookiecutter/zipfile.py          64     54    16%   38-125
+-----------------------------------------------------------
+TOTAL                          1116    556    50%
+============================== 1 passed in 0.39s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 0s</sub>
+
+### ✅ `bash`
+
+**Run full test suite in container**
+
+$ docker exec bugbash-12f11e57 bash -lc 'cd /repo && python3 -m pytest -q'
+
+<details>
+<summary>14 lines</summary>
+
+```
+Output too large to read at once (37.6 KB). Saved to: /tmp/copilot-tool-output-1776668649362-wnuku8.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+collecting ... collected 383 items
+
+tests/replay/test_dump.py::test_value_error_if_key_missing_in_context PASSED [  0%]
+tests/replay/test_dump.py::test_ioerror_if_replay_dir_creation_fails PASSED [  0%]
+
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 7s</sub>
+
+### 💬 Copilot
+
+Everything is green; I’m just pulling the final patch details together.
+
+---
+
+<sub>⏱️ 2m 8s</sub>
+
+### ✅ `bash`
+
+**Show test summary and final diff**
+
+$ tail -n 20 /tmp/copilot-tool-output-1776668649362-wnuku8.txt && printf '\n--- GIT DIFF ---\n' && cd /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo && git --no-pager diff -- cookiecutter/main.py cookiecutter/replay.py
+
+<details>
+<summary>20 lines</summary>
+
+```
+cookiecutter/cli.py              77      0   100%
+cookiecutter/config.py           61      0   100%
+cookiecutter/environment.py      23      0   100%
+cookiecutter/exceptions.py       26      0   100%
+cookiecutter/extensions.py       70      0   100%
+cookiecutter/find.py             16      0   100%
+cookiecutter/generate.py        202      0   100%
+cookiecutter/hooks.py            91      0   100%
+cookiecutter/log.py              22      0   100%
+cookiecutter/main.py             77      0   100%
+cookiecutter/prompt.py          191      0   100%
+cookiecutter/replay.py           29      0   100%
+cookiecutter/repository.py       49      0   100%
+cookiecutter/utils.py            53      0   100%
+cookiecutter/vcs.py              63      0   100%
+cookiecutter/zipfile.py          64      0   100%
+-----------------------------------------------------------
+TOTAL                          1116      0   100%
+======================== 379 passed, 4 skipped in 8.24s ========================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 17s</sub>
+
+### ✅ `bash`
+
+**Inspect final patch**
+
+$ cd /tmp/bugbash_feature-cookiecutter-template_source_tracking-api_contract-d1e8a3a5_goldeneye_zg060u9j/repo && git --no-pager diff --stat && echo '---' && git --no-pager diff -- cookiecutter/main.py cookiecutter/replay.py | sed -n '1,220p'
+
+<details>
+<summary>69 lines</summary>
+
+```diff
+cookiecutter/main.py   |  3 ---
+ cookiecutter/replay.py | 33 ++++++++++++++++++++++-----------
+ 2 files changed, 22 insertions(+), 14 deletions(-)
+---
+diff --git a/cookiecutter/main.py b/cookiecutter/main.py
+index 69dc307..ffda98a 100644
+--- a/cookiecutter/main.py
++++ b/cookiecutter/main.py
+@@ -187,9 +187,6 @@ def cookiecutter(
+     # include checkout details in the context dict
+     context['cookiecutter']['_checkout'] = checkout
+ 
+-    # include template source type in the context dict
+-    context['cookiecutter']['_source_type'] = source_type
+-
+     dump(config_dict['replay_dir'], template_name, context)
+ 
+     # Create project from local context and project template.
+diff --git a/cookiecutter/replay.py b/cookiecutter/replay.py
+index de1eedd..efb6318 100644
+--- a/cookiecutter/replay.py
++++ b/cookiecutter/replay.py
+@@ -16,6 +16,25 @@ if TYPE_CHECKING:
+     from pathlib import Path
+ 
+ 
++_TRANSIENT_REPLAY_KEYS = frozenset({'_source_type'})
++
++
++def _normalize_context(context: dict[str, Any]) -> dict[str, Any]:
++    """Keep replay data backward-compatible by stripping transient metadata."""
++    if 'cookiecutter' not in context:
++        msg = 'Context is required to contain a cookiecutter key'
++        raise ValueError(msg)
++
++    cookiecutter_context = context['cookiecutter']
++    normalized_context = context.copy()
++    normalized_context['cookiecutter'] = {
++        key: value
++        for key, value in cookiecutter_context.items()
++        if key not in _TRANSIENT_REPLAY_KEYS
++    }
++    return normalized_context
++
++
+ def get_file_name(replay_dir: Path | str, template_name: str) -> str:
+     """Get the name of file."""
+     suffix = '.json' if not template_name.endswith('.json') else ''
+@@ -26,15 +45,12 @@ def get_file_name(replay_dir: Path | str, template_name: str) -> str:
+ def dump(replay_dir: Path | str, template_name: str, context: dict[str, Any]) -> None:
+     """Write json data to file."""
+     make_sure_path_exists(replay_dir)
+-
+-    if 'cookiecutter' not in context:
+-        msg = 'Context is required to contain a cookiecutter key'
+-        raise ValueError(msg)
++    normalized_context = _normalize_context(context)
+ 
+     replay_file = get_file_name(replay_dir, template_name)
+ 
+     with open(replay_file, 'w', encoding="utf-8") as outfile:
+-        json.dump(context, outfile, indent=2)
++        json.dump(normalized_context, outfile, indent=2)
+ 
+ 
+ def load(replay_dir: Path | str, template_name: str) -> dict[str, Any]:
+@@ -43,9 +59,4 @@ def load(replay_dir: Path | str, template_name: str) -> dict[str, Any]:
+ 
+     with open(replay_file, encoding="utf-8") as infile:
+         context: dict[str, Any] = json.load(infile)
+-
+-    if 'cookiecutter' not in context:
+-        msg = 'Context is required to contain a cookiecutter key'
+-        raise ValueError(msg)
+-
+-    return context
++    return _normalize_context(context)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 44s</sub>
+
+### 💬 Copilot
+
+**Fixed.** The undefined-variable error output is back to its previous shape: the internal `_source_type` tracking field no longer leaks into the printed context or replay JSON.
+
+The patch is surgical and limited to `cookiecutter/main.py` and `cookiecutter/replay.py`, preserving the new source-tracking logic while keeping the public error/replay contract backward-compatible.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
